@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "defaultThreshold": 60,
+  "defaultRateLimitWindow": 60,
+  "apis": [
+    {
+      "id": "get_users",
+      "endpoint": "/api/users",
+      "method": "GET",
+      "allowed_params": ["page", "limit", "search", "role"],
+      "required_params": [],
+      "threshold": 100,
+      "rateLimitWindow": 60,
+      "allowed_roles": ["Super_admin", "Staff"],
+      "require_auth": true,
+      "description": "Get list of users"
+    }
+  ]
+}

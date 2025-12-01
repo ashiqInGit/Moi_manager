@@ -1,0 +1,20 @@
+{
+  "database": {
+    "url": "jdbc:mysql://db.smartmoi.in:3306/smartmoi_db",
+    "user": "root",
+    "password": "morai_maaman$&098",
+    "db_name": "smartmoi_db"
+  },
+  "app": {
+    "env": "produ",
+    "debug": false,
+    "baseUrl": "http://web.smartmoi.in"
+  },
+  "security": {
+    "failOpen": true
+  },
+  "rateLimit": {
+    "windowMs": 60000,
+    "maxRequests": 3000
+  }
+}

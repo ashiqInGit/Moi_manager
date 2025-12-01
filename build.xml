@@ -1,0 +1,77 @@
+<project name="SmartMoi" default="makeBuild" basedir=".">
+    <property name="src.dir" value="src"/>
+    <property name="web.dir" value="web"/>
+    <property name="classes.dir" value="build/classes"/>
+    <property name="app.name" value="ROOT"/>
+    <property name="tomcat.home" value="tomcat"/>
+
+    <!-- Clean compiled classes -->
+    <target name="clean">
+        <delete dir="${classes.dir}"/>
+    </target>
+
+    <!-- Compile Java sources -->
+    <target name="compile">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${classes.dir}" includeantruntime="false" encoding="UTF-8">
+            <classpath>
+                <fileset dir="${web.dir}/WEB-INF/lib">
+                    <include name="**/*.jar"/>
+                </fileset>
+            </classpath>
+        </javac>
+    </target>
+
+    <!-- Copy web resources -->
+    <target name="copy-web">
+        <copy todir="${tomcat.home}/webapps/${app.name}">
+            <fileset dir="${web.dir}"/>
+        </copy>
+        <copy todir="${tomcat.home}/webapps/${app.name}/WEB-INF/classes">
+            <fileset dir="${classes.dir}"/>
+        </copy>
+    </target>
+
+    <!-- Copy jars -->
+    <target name="copy-libs">
+        <copy todir="${tomcat.home}/webapps/${app.name}/WEB-INF/lib">
+            <fileset dir="${web.dir}/WEB-INF/lib">
+                <include name="**/*.jar"/>
+            </fileset>
+        </copy>
+    </target>
+
+    <!-- Full deploy -->
+    <target name="makeBuild" depends="compile,copy-web,copy-libs"/>
+
+    <!-- Full Build -->
+    <target name="fullBuild" depends="clean">
+        <echo message="Stopping Tomcat..."/>
+        <exec executable="${tomcat.home}/bin/shutdown.sh" failonerror="false"/>
+
+        <!-- Wait 3 seconds to ensure Tomcat fully stops -->
+        <sleep seconds="2"/>
+
+        <echo message="Removing old deployment..."/>
+        <delete dir="${tomcat.home}/webapps/${app.name}" failonerror="false"/>
+
+        <echo message="Deploying new version..."/>
+        <antcall target="makeBuild"/>
+
+        <!-- Another small wait to ensure file writes complete -->
+        <sleep seconds="2"/>
+
+        <echo message="Starting Tomcat..."/>
+        <exec executable="${tomcat.home}/bin/startup.sh"/>
+    </target>
+
+    <!-- Create packages -->
+    <target name="package-war" depends="compile">
+        <mkdir dir="dist"/>
+        <war destfile="dist/SmartMoi.war" webxml="web/WEB-INF/web.xml">
+            <fileset dir="web"/>
+            <lib dir="web/WEB-INF/lib"/>
+            <classes dir="build/classes"/>
+        </war>
+    </target>
+</project>

@@ -1,0 +1,46 @@
+{
+  "html.title": "Smart Moi - Digital Tamil Moi Manager",
+
+  "nav.features": "Features",
+  "nav.how.it.works": "How it Works",
+  "nav.get.started": "Get Started",
+
+  "hero.title": "Manage Your",
+  "hero.title.gradient": "Moi Digitally",
+  "hero.description": "The modern way to track and manage traditional Tamil gift exchanges at weddings, housewarmings, and celebrations.",
+
+  "features.title": "Powerful Features for Tamil Traditions",
+  "features.subtitle": "Everything you need to manage moi efficiently and professionally",
+
+  "feature1.title": "User Management",
+  "feature1.desc": "Add admin and staff users to collaborate on event management. Assign roles and permissions easily.",
+
+  "feature2.title": "Event Tracking",
+  "feature2.desc": "Create and manage multiple events. Track all moi entries with detailed information for each celebration.",
+
+  "feature3.title": "Real-time Analytics",
+  "feature3.desc": "Get instant insights on total collections, average amounts, and detailed breakdowns by event.",
+
+  "feature4.title": "Secure & Private",
+  "feature4.desc": "Your data is encrypted and secure. Only authorized users can access sensitive information.",
+
+  "feature5.title": "Export Reports",
+  "feature5.desc": "Generate detailed reports and export data in various formats for record keeping.",
+
+  "how.it.works.title": "How It Works",
+  "how.it.works.subtitle": "Get started in minutes with our simple process",
+
+  "step1.title": "Create Your Account",
+  "step1.desc": "Sign up for free and set up your organization. Add staff members who will help manage events.",
+
+  "step2.title": "Create an Event",
+  "step2.desc": "Add details about your upcoming function - wedding, housewarming, birthday, or any celebration.",
+
+  "step3.title": "Record Moi Entries",
+  "step3.desc": "As guests arrive, quickly enter their moi details including name, amount, and type (cash/gift/cheque).",
+
+  "step4.title": "Track & Analyze",
+  "step4.desc": "View real-time dashboard, generate reports, and maintain perfect records for future reference.",
+
+  "footer.copyright": "© 2025 Smart Moi. All rights reserved."
+}

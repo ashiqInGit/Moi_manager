@@ -1,0 +1,193 @@
+{
+  "tables": [
+    {
+      "name": "users",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "INT",
+          "primaryKey": true,
+          "autoIncrement": true,
+          "nullable": false
+        },
+        {
+          "name": "NAME",
+          "type": "VARCHAR(100)",
+          "nullable": false
+        },
+        {
+          "name": "EMAIL",
+          "type": "VARCHAR(255)",
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "PASSWORD_HASH",
+          "type": "VARCHAR(255)",
+          "nullable": true
+        },
+        {
+          "name": "STATUS",
+          "type": "TINYINT(1)",
+          "nullable": true,
+          "defaultValue": 1
+        },
+        {
+          "name": "CREATED_AT",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "PHONE",
+          "type": "VARCHAR(100)",
+          "nullable": true
+        },
+        {
+          "name": "ROLE",
+          "type": "INT",
+          "nullable": false,
+          "defaultValue": 3
+        }
+      ]
+    },
+
+    {
+      "name": "events",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "INT",
+          "primaryKey": true,
+          "autoIncrement": true
+        },
+        {
+          "name": "TITLE",
+          "type": "VARCHAR(255)",
+          "nullable": false
+        },
+        {
+          "name": "EVENT_TYPE",
+          "type": "VARCHAR(50)",
+          "nullable": false
+        },
+        {
+          "name": "HOST_NAME",
+          "type": "VARCHAR(255)",
+          "nullable": false
+        },
+        {
+          "name": "VENUE",
+          "type": "VARCHAR(255)",
+          "nullable": false
+        },
+        {
+          "name": "ADDRESS",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "CREATED_AT",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "CREATED_BY",
+          "type": "INT",
+          "nullable": false,
+          "foreignKey": {
+            "references": "users(ID)",
+            "onDelete": "CASCADE",
+            "onUpdate": "CASCADE"
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "assigned_events",
+      "columns": [
+        {
+          "name": "USER_ID",
+          "type": "INT",
+          "primaryKey": true,
+          "nullable": false,
+          "foreignKey": {
+            "references": "users(ID)",
+            "onDelete": "CASCADE",
+            "onUpdate": "CASCADE"
+          }
+        },
+        {
+          "name": "EVENT_ID",
+          "type": "INT",
+          "primaryKey": true,
+          "nullable": false,
+          "foreignKey": {
+            "references": "events(ID)",
+            "onDelete": "CASCADE",
+            "onUpdate": "CASCADE"
+          }
+        },
+        {
+          "name": "ASSIGNED_AT",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        }
+      ]
+    },
+    {
+      "name": "entries",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "INT",
+          "primaryKey": true,
+          "autoIncrement": true
+        },
+        {
+          "name": "EVENT_ID",
+          "type": "INT",
+          "nullable": false,
+          "foreignKey": {
+            "references": "events(ID)",
+            "onDelete": "CASCADE",
+            "onUpdate": "CASCADE"
+          }
+        },
+        {
+          "name": "NAME",
+          "type": "VARCHAR(255)",
+          "nullable": true
+        },
+        {
+          "name": "PHONE",
+          "type": "VARCHAR(100)",
+          "nullable": true
+        },
+        {
+          "name": "MOI_TYPE",
+          "type": "INT",
+          "nullable": true
+        },
+        {
+          "name": "AMOUNT",
+          "type": "DECIMAL",
+          "nullable": true
+        },
+        {
+          "name": "NOTES",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "CREATED_AT",
+          "type": "TIMESTAMP",
+          "nullable": true
+        }
+      ]
+    }
+  ]
+}

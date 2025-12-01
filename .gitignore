@@ -1,0 +1,14 @@
+# Build output
+/build/
+
+# Tomcat runtime directories
+/tomcat/logs/
+/tomcat/webapps/
+
+# IDE files
+.idea/
+*.iml
+
+# OS-specific
+.DS_Store
+Thumbs.db
